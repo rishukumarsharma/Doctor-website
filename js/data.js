@@ -6,7 +6,7 @@
 
 const SITE_DATA = {
   doctor: {
-    name: "Dr. Amulya.S.M.",
+    name: "NourishAndTone",
     title: "Body Slimming & Weight Management Specialist",
     philosophy:
       "Every plan starts with a real conversation — your goals, your routine, your history — before it starts with a protocol.",
@@ -56,7 +56,8 @@ const SITE_DATA = {
 
   nav: [
     { label: "Home", href: "" },
-    { label: "About", href: "about/" },
+    // About hidden for now — re-enable to show in nav/footer
+    // { label: "About", href: "about/" },
     { label: "Services", href: "services/" },
     { label: "Pricing", href: "pricing/" },
     // Wellness hidden for now — re-enable to show in nav/footer

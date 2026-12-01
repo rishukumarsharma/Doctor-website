@@ -43,7 +43,7 @@ const NAME_VARIANTS = [
   inject({
     "@type": ["MedicalBusiness", "MedicalClinic", "LocalBusiness"],
     "@id": BUSINESS_ID,
-    name: "Nourish & Tone — " + DATA.doctor.name,
+    name: DATA.doctor.name,
     alternateName: NAME_VARIANTS.concat(DATA.doctor.name),
     description:
       "Body slimming, weight loss management consultations with " +
@@ -91,7 +91,7 @@ const NAME_VARIANTS = [
     "@type": "WebSite",
     "@id": SITE_URL + "/#website",
     url: SITE_URL + "/",
-    name: "Nourish & Tone",
+    name: "NourishAndTone",
     alternateName: NAME_VARIANTS,
     inLanguage: "en-IN",
     publisher: { "@id": BUSINESS_ID },

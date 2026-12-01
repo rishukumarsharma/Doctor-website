@@ -12,7 +12,7 @@ function renderHeaderNav() {
   return `
     <header class="site-header">
       <div class="container">
-        <a href="${base}" class="brand">Dr. Amulya.S.M.<span>Slimming &amp; Wellness</span></a>
+        <a href="${base}" class="brand">NourishAndTone<span>Slimming &amp; Wellness</span></a>
         <nav class="main-nav" aria-label="Primary">
           <ul id="nav-links">${navItems}</ul>
           <a href="${base}book-consultation/" class="btn btn-primary nav-cta" data-track="click_book_consultation">Book Now</a>
@@ -36,7 +36,7 @@ function renderFooter() {
       <div class="container">
         <div class="grid footer-grid">
           <div>
-            <a href="${base}" class="brand">Dr. Amulya.S.M.<span>Slimming &amp; Wellness</span></a>
+            <a href="${base}" class="brand">NourishAndTone<span>Slimming &amp; Wellness</span></a>
             <p style="margin-top:var(--space-3); color:rgba(248,245,238,0.7); font-size:var(--fs-small); max-width:32ch;">Personalized body slimming and weight management consultations.</p>
           </div>
           <div><h4>Explore</h4><ul class="footer-links">${navItems}</ul></div>
@@ -53,7 +53,7 @@ function renderFooter() {
           </ul></div>
         </div>
         <div class="footer-bottom">
-          <span>© <span id="year">${new Date().getFullYear()}</span> Dr. Amulya.S.M. All rights reserved.</span>
+          <span>© <span id="year">${new Date().getFullYear()}</span> NourishAndTone All rights reserved.</span>
           <div class="footer-legal-links" style="display:flex; flex-wrap:wrap; gap:var(--space-4); font-size:var(--fs-small);">
             <a href="${base}faq/#disclaimer">Medical Disclaimer</a>
             <a href="${base}faq/#privacy">Privacy Policy</a>
