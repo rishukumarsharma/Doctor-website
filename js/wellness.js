@@ -1,8 +1,7 @@
 /* ==========================================================================
    WELLNESS — client-side filtering for the Wellness Explorer and the
    "Find Your Wellness Plan" quiz. Data lives in data/wellness.json.
-   Content maps to the clinic's two services: Body Slimming and
-   Facial Aesthetics.
+   Content covers the clinic's Body Slimming / weight management service.
    ========================================================================== */
 
 (function () {
@@ -13,8 +12,8 @@
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
   const FILTERS = {
-    goal: { label: "I'm interested in", all: "Everything", options: ["Body Slimming", "Facial Aesthetics"] },
-    type: { label: "Type", all: "All types", options: ["Movement", "Nutrition", "Lifestyle", "Skin & Face"] },
+    goal: { label: "I'm interested in", all: "Everything", options: [] },
+    type: { label: "Type", all: "All types", options: ["Movement", "Nutrition", "Lifestyle"] },
     level: { label: "Difficulty", all: "All levels", options: ["Beginner", "Intermediate"] },
     time: { label: "Time needed", all: "Any time", options: [["short", "Under 10 min"], ["mid", "10–20 min"], ["long", "20+ min"]] },
     setup: { label: "What you need", all: "Anything", options: [["None", "Nothing at all"], ["Simple items", "Simple household items"]] },
@@ -59,10 +58,10 @@
     }).join("");
 
     $("#filters").innerHTML = `
-      <div class="filter-top">
+      ${g.options.length ? `<div class="filter-top">
         <span class="filter-label" id="goal-label">${g.label}</span>
         <div class="seg" role="group" aria-labelledby="goal-label">${goalBtns}</div>
-      </div>
+      </div>` : ""}
       <div class="filter-types" role="group" aria-label="${t.label}">${typeBtns}</div>
       <div class="filter-bottom">
         <div class="sels">${selects}</div>
@@ -113,7 +112,7 @@
           <div class="tag-row"><span class="tag tag--level-${it.level}">${it.level}</span><span class="tag">${esc(it.type)}</span></div>
           <h3>${esc(it.name)}</h3>
           <p>${esc(it.summary)}</p>
-          <div class="ex-meta"><span>⏱ ${it.duration} min</span><span>${esc(it.goal.join(" · "))}</span></div>
+          <div class="ex-meta"><span>⏱ ${it.duration} min</span><span>${esc(it.type)}</span></div>
         </button>`).join("")
       : `<div class="empty-state" style="grid-column:1/-1"><h3>Nothing matches those filters</h3><p>Try removing a filter — for example, set “What you need” back to “Anything”.</p></div>`;
     syncUrl();
@@ -135,11 +134,10 @@
     const it = DATA.items.find((e) => e.id === id);
     if (!it) return;
     const dlg = $("#ex-dialog");
-    const isFace = it.goal.length === 1 && it.goal[0] === "Facial Aesthetics";
     const bookHref = `${base}book-consultation/` + (it.service ? `?treatment=${encodeURIComponent(it.service)}` : "");
     $("#ex-dialog-body").innerHTML = `
       ${banner(it, "ex-hero")}
-      <div class="tag-row" style="margin-top:var(--space-3)"><span class="tag tag--level-${it.level}">${it.level}</span><span class="tag">${esc(it.type)}</span><span class="tag">${esc(it.goal.join(" · "))}</span></div>
+      <div class="tag-row" style="margin-top:var(--space-3)"><span class="tag tag--level-${it.level}">${it.level}</span><span class="tag">${esc(it.type)}</span></div>
       <h2 id="ex-dialog-title">${esc(it.name)}</h2>
       <p class="text-muted">${esc(it.summary)}</p>
       <p style="margin-top:var(--space-3)"><span class="rx">${esc(it.frequency)}</span> <span class="text-muted" style="font-size:var(--fs-small)">· about ${it.duration} min</span></p>
@@ -149,7 +147,7 @@
       ${it.note ? `<p class="care-note"><strong>Good to know:</strong> ${esc(it.note)}</p>` : ""}
       <div class="dialog-actions">
         <a class="btn btn-primary" href="${bookHref}" data-track="click_book_consultation">${it.service ? "Book: " + esc(it.service) : "Book a consultation"}</a>
-        <a class="btn btn-secondary" href="${base}${isFace ? "facial-aesthetics/" : "body-slimming/"}">Learn about ${isFace ? "Facial Aesthetics" : "Body Slimming"}</a>
+        <a class="btn btn-secondary" href="${base}body-slimming/">Learn about Body Slimming</a>
       </div>`;
     lastFocus = document.activeElement;
     if (typeof dlg.showModal === "function") dlg.showModal(); else dlg.setAttribute("open", "");
@@ -255,6 +253,18 @@
 
   fetch(base + "data/wellness.json")
     .then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); })
-    .then((d) => { DATA = d; initTabs(); initExplorer(); renderQuiz(); })
+    .then((d) => {
+      // Facial Aesthetics is not offered right now: keep body-slimming guides only.
+      d.items = d.items.filter((it) => it.goal.includes("Body Slimming") && it.type !== "Skin & Face");
+      d.items.forEach((it) => { it.goal = ["Body Slimming"];
+        if (/facial|skin/i.test(it.service || "")) { delete it.service; delete it.note; }
+      });
+      delete d.quiz.results.skin;
+      delete d.quiz.results.contour;
+      d.quiz.questions.forEach((q) => {
+        q.options = q.options.filter((o) => !Object.keys(o.scores).some((k) => k === "skin" || k === "contour") || Object.keys(o.scores).some((k) => k !== "skin" && k !== "contour"));
+        q.options.forEach((o) => { delete o.scores.skin; delete o.scores.contour; });
+      });
+      DATA = d; initTabs(); initExplorer(); renderQuiz(); })
     .catch(() => { $("#wellness-error").hidden = false; });
 })();

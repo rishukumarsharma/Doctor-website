@@ -116,38 +116,6 @@ const SITE_DATA = {
         price: "₹299",
       },
     ],
-    "facial-aesthetics": [
-      {
-        name: "Facial Aesthetic Consultation",
-        description: "An in-depth review of skin health, concerns and goals before any treatment is planned.",
-        duration: "30 min",
-        price: "₹550",
-      },
-      {
-        name: "Skin Rejuvenation",
-        description: "A personalized plan to support skin health and texture over time.",
-        duration: "45 min",
-        price: "₹2,500",
-      },
-      {
-        name: "Facial Contouring",
-        description: "Assessment and guidance for facial contour goals.",
-        duration: "45 min",
-        price: "₹2,500",
-      },
-      {
-        name: "Anti-Ageing Treatments",
-        description: "A considered, gradual approach to ageing concerns.",
-        duration: "45 min",
-        price: "₹2,500",
-      },
-      {
-        name: "Personalized Skin Care Guidance",
-        description: "A day-to-day routine built around your skin type and concerns.",
-        duration: "20 min",
-        price: "₹2,500",
-      },
-    ],
   },
 
   journey: [
