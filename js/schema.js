@@ -46,7 +46,7 @@ const NAME_VARIANTS = [
     name: "Nourish & Tone — " + DATA.doctor.name,
     alternateName: NAME_VARIANTS.concat(DATA.doctor.name),
     description:
-      "Body slimming, weight loss management and facial aesthetics consultations with " +
+      "Body slimming, weight loss management consultations with " +
       DATA.doctor.name + " — online and in-clinic. " + DATA.doctor.philosophy,
     url: SITE_URL + "/",
     telephone: DATA.contact.phone,
@@ -56,13 +56,13 @@ const NAME_VARIANTS = [
     priceRange: "₹₹",
     currenciesAccepted: "INR",
     areaServed: { "@type": "Country", name: "India" },
-    medicalSpecialty: ["Dermatology", "PlasticSurgery", "DietNutrition"],
+    medicalSpecialty: ["DietNutrition"],
     knowsAbout: [
       "Body slimming", "Weight loss", "Weight management", "Fat loss",
-      "Facial aesthetics", "Skin rejuvenation", "Anti-aging treatment", "Nutrition counselling",
+      "Nutrition counselling", "Diet planning",
     ],
     keywords:
-      "Nourish and Tone, Nourishandtone, Nourish n Tone, Nurish and Tone, Dr Amulya, body slimming, weight loss clinic, weight management, facial aesthetics, skin treatment, online doctor consultation, Dr. Amulya S M, Nourish and Tone",
+      "Nourish and Tone, Nourishandtone, Nourish n Tone, Nurish and Tone, Dr Amulya, body slimming, weight loss clinic, weight management, diet plan, online doctor consultation, Dr. Amulya S M, Nourish and Tone",
     openingHours: DATA.contact.openingHoursSchema,
     contactPoint: {
       "@type": "ContactPoint",

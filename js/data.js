@@ -7,7 +7,7 @@
 const SITE_DATA = {
   doctor: {
     name: "Dr. Amulya.S.M.",
-    title: "Body Slimming & Facial Aesthetics Specialist",
+    title: "Body Slimming & Weight Management Specialist",
     philosophy:
       "Every plan starts with a real conversation — your goals, your routine, your history — before it starts with a protocol.",
     image: "assets/photos/doctor-portrait.webp",
@@ -74,17 +74,6 @@ const SITE_DATA = {
       href: "body-slimming/",
       image: "assets/photos/hero-patient-care.webp",
       imageFocal: "85% 15%",
-    },
-    {
-      id: "facial-aesthetics",
-      label: "Facial Aesthetics",
-      eyebrow: "Skin & Contour",
-      title: "Facial Aesthetics",
-      description:
-        "A refined, evidence-informed approach to skin health, contouring and anti-ageing care — assessed and planned around your face.",
-      href: "facial-aesthetics/",
-      image: "assets/photos/facial-aesthetics-card.webp",
-      imageFocal: "75% 15%",
     },
   ],
 
@@ -193,8 +182,6 @@ const SITE_DATA = {
     "Weight Management",
     "Body Slimming",
     "Nutrition Planning",
-    "Facial Aesthetic Consultation",
-    "Skin / Facial Concerns",
     "General Consultation",
   ],
 
@@ -254,12 +241,6 @@ const SITE_DATA = {
       quote: "Dr. Amulya designed a nutrition and lifestyle plan that fit my work routine seamlessly. Down 8 kg in 3 months without starvation or extreme diets.",
       name: "Pooja R.",
       service: "Body Slimming Program",
-    },
-    {
-      placeholder: false,
-      quote: "Very thorough consultation. She took time to explain my skin concerns rather than pushing unnecessary treatments. Subtle, natural-looking results.",
-      name: "Sneha M.",
-      service: "Facial Aesthetics",
     },
     {
       placeholder: false,

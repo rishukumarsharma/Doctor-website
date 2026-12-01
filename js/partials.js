@@ -37,12 +37,11 @@ function renderFooter() {
         <div class="grid footer-grid">
           <div>
             <a href="${base}" class="brand">Dr. Amulya.S.M.<span>Slimming &amp; Aesthetics</span></a>
-            <p style="margin-top:var(--space-3); color:rgba(248,245,238,0.7); font-size:var(--fs-small); max-width:32ch;">Personalized body slimming and facial aesthetics consultations.</p>
+            <p style="margin-top:var(--space-3); color:rgba(248,245,238,0.7); font-size:var(--fs-small); max-width:32ch;">Personalized body slimming and weight management consultations.</p>
           </div>
           <div><h4>Explore</h4><ul class="footer-links">${navItems}</ul></div>
           <div><h4>Services</h4><ul class="footer-links">
             <li><a href="${base}body-slimming/">Body Slimming</a></li>
-            <li><a href="${base}facial-aesthetics/">Facial Aesthetics</a></li>
             <li><a href="${base}pricing/">Pricing</a></li>
           </ul></div>
           <div><h4>Contact</h4><ul class="footer-links">

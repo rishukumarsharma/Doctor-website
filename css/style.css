@@ -826,46 +826,106 @@ select:focus-visible {
   margin-bottom: var(--space-4);
 }
 
-/* ---- Service list (editorial) ---- */
-.service-row {
+/* ---- Service cards ---- */
+#body-slimming-list,
+#body-slimming-services {
   display: grid;
-  grid-template-columns: 60px minmax(0, 1fr) auto;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
   gap: var(--space-5);
-  align-items: center;
-  padding-block: var(--space-5);
-  border-top: 1px solid var(--color-border);
-  transition: background var(--transition-base);
 }
 
-.service-row:last-child {
-  border-bottom: 1px solid var(--color-border);
+.service-row {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-5);
+  background: var(--color-surface, #fff);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+  transition: transform var(--transition-base), box-shadow var(--transition-base), border-color var(--transition-base);
+}
+
+/* accent bar that grows in on hover */
+.service-row::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 4px;
+  background: linear-gradient(90deg, var(--color-primary), var(--color-secondary));
+  transform: scaleX(0.25);
+  transform-origin: left;
+  transition: transform var(--transition-base);
 }
 
 .service-row:hover {
-  background: var(--color-background-alt);
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-md);
+  border-color: var(--color-secondary);
+}
+
+.service-row:hover::before {
+  transform: scaleX(1);
 }
 
 .service-row .num {
+  align-self: flex-start;
+  display: inline-grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--color-background-alt);
   font-family: var(--font-display);
-  color: var(--color-secondary);
-  font-size: 1.5rem;
-}
-
-.service-row h3 {
-  font-size: 1.35rem;
+  color: var(--color-primary);
+  font-size: 1.1rem;
   margin-bottom: var(--space-1);
 }
 
+.service-row h3 {
+  font-size: 1.3rem;
+  line-height: 1.25;
+  margin-bottom: var(--space-1);
+}
+
+.service-row h3 + p {
+  line-height: 1.6;
+}
+
+/* pushes price + Book to the bottom so all cards align */
 .service-row .meta {
-  display: flex;
-  gap: var(--space-4);
+  margin-top: auto;
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--color-border);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas: "price btn" "dur btn";
+  column-gap: var(--space-3);
+  row-gap: 2px;
   align-items: center;
 }
 
+.service-row > div:not(.meta) {
+  flex: 0 0 auto;
+}
+
 .service-row .price {
+  grid-area: price;
   font-family: var(--font-display);
-  font-size: 1.15rem;
+  font-size: 1.6rem;
+  line-height: 1.1;
   color: var(--color-primary);
+}
+
+.service-row .meta > span:first-child {
+  grid-area: dur;
+  font-size: 0.8rem !important;
+}
+
+.service-row .meta .btn {
+  grid-area: btn;
 }
 
 /* ---- Journey timeline (Section 18A) ---- */
