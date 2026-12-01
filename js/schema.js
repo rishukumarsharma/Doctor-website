@@ -27,23 +27,89 @@
 
   // Core business entity — included on every page so each one is a valid,
   // self-contained document for crawlers that fetch it directly.
+const NAME_VARIANTS = [
+    "Nourish and Tone", "Nourish & Tone", "Nourishandtone", "Nourish n Tone", "Nourish N Tone",
+    "Nourishntone", "Nourish Tone", "NourishTone", "Nourish and Tone clinic", "Nourish and Tone Bangalore",
+    "Nourish and Tone Dr Amulya", "Nourisha tone", "Nourish an tone", "Nurish and Tone", "Nourrish and Tone",
+    "Nourish and Toan", "Nurish n Tone", "Nourish andtone", "nourishandtone.com",
+    "Dr Amulya", "Dr. Amulya S M", "Dr Amulya SM", "Dr Amulya S.M.", "Dr Amoolya", "Dr Amulya Nourish and Tone",
+  ];
+
+  const SOCIALS = [
+    "https://www.instagram.com/nourishand_tone/",
+    "https://www.facebook.com/people/Nourishandtone-Nourishandtone/pfbid0TXY39F8ziTNoXzQcJfU3oSUTf6sqh8DSZnLoY71QDe2tgUaVwjquBmnXGHzeCdPDl/",
+  ];
+
   inject({
-    "@type": "MedicalBusiness",
+    "@type": ["MedicalBusiness", "MedicalClinic", "LocalBusiness"],
     "@id": BUSINESS_ID,
-    name: DATA.doctor.name,
-    description: DATA.doctor.philosophy,
+    name: "Nourish & Tone — " + DATA.doctor.name,
+    alternateName: NAME_VARIANTS.concat(DATA.doctor.name),
+    description:
+      "Body slimming, weight loss management and facial aesthetics consultations with " +
+      DATA.doctor.name + " — online and in-clinic. " + DATA.doctor.philosophy,
     url: SITE_URL + "/",
     telephone: DATA.contact.phone,
     email: DATA.contact.email,
     image: absolute(DATA.doctor.image),
+    logo: absolute("assets/brand/apple-touch-icon.png"),
+    priceRange: "₹₹",
+    currenciesAccepted: "INR",
+    areaServed: { "@type": "Country", name: "India" },
+    medicalSpecialty: ["Dermatology", "PlasticSurgery", "DietNutrition"],
+    knowsAbout: [
+      "Body slimming", "Weight loss", "Weight management", "Fat loss",
+      "Facial aesthetics", "Skin rejuvenation", "Anti-aging treatment", "Nutrition counselling",
+    ],
+    keywords:
+      "Nourish and Tone, Nourishandtone, Nourish n Tone, Nurish and Tone, Dr Amulya, body slimming, weight loss clinic, weight management, facial aesthetics, skin treatment, online doctor consultation, Dr. Amulya S M, Nourish and Tone",
     openingHours: DATA.contact.openingHoursSchema,
+    contactPoint: {
+      "@type": "ContactPoint",
+      telephone: DATA.contact.phone,
+      email: DATA.contact.email,
+      contactType: "customer service",
+      areaServed: "IN",
+      availableLanguage: ["English", "Hindi", "Kannada"],
+    },
+    potentialAction: {
+      "@type": "ReserveAction",
+      target: { "@type": "EntryPoint", urlTemplate: SITE_URL + "/book-consultation/", actionPlatform: "https://schema.org/DesktopWebPlatform" },
+      result: { "@type": "Reservation", name: "Book a consultation" },
+    },
+    sameAs: SOCIALS,
     availableService: DATA.specializations.map((s) => ({
-      "@type": "Service",
+      "@type": "MedicalProcedure",
       "@id": absolute(s.href) + "#service",
       name: s.title,
       url: absolute(s.href),
     })),
   });
+
+  // Site identity — helps Google show the brand name for the domain in results.
+  inject({
+    "@type": "WebSite",
+    "@id": SITE_URL + "/#website",
+    url: SITE_URL + "/",
+    name: "Nourish & Tone",
+    alternateName: NAME_VARIANTS,
+    inLanguage: "en-IN",
+    publisher: { "@id": BUSINESS_ID },
+  });
+
+  // Breadcrumbs for every inner page (rich result in search listings).
+  if (page && page !== "home") {
+    const title = (document.title || "").split(/\s[—|–-]\s/)[0].trim() || page;
+    let path = location.pathname.replace(/index\.html$/, "").replace(/\.html$/, "/");
+    if (!path.endsWith("/")) path += "/";
+    inject({
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "Home", item: SITE_URL + "/" },
+        { "@type": "ListItem", position: 2, name: title, item: SITE_URL + path },
+      ],
+    });
+  }
 
   if (page === "faq" && Array.isArray(DATA.faqs)) {
     inject({
